@@ -1,0 +1,78 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* 1 */
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Удаляем стандартную стилизацию для всех ul и il, у которых есть атрибут class */
+ul[class],
+ol[class] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  appearance: none;
+  cursor: default;
+  border: none;
+  margin-left: 0;
+}
+
+.app__input {
+  padding: 4px 0;
+  margin-right: 4px;
+  field-sizing: content;
+  border: none;
+}
+
+.app__ingredient-list {
+  min-width: 300px;
+  text-align: left;
+}
+
+.app__ingredient-item {
+  margin-bottom: 6px;
+}
+
+.app__ingredient-label {
+  display: flex;
+}
+
+.app__ingredient-name {
+  margin-left: auto;
+  text-transform: lowercase;
+}
+
+.app--editing {
+  .app__input {
+    padding: 4px 4px;
+    border: 1px solid burlywood;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    appearance: auto;
+    cursor: pointer;
+    border: none;
+    margin-left: 0.4rem;
+  }
+}
