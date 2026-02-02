@@ -159,16 +159,18 @@ function App() {
     const listKey = ingredient.name + index;
     return (<li key={listKey} className={'app__ingredient-item'}>
       <label className='app__ingredient-label'>
-        {ingredient.quantity.amount instanceof Array ? (
-          ingredient.quantity.amount.map((amount, index) => (
-            <input className={'app__input'} key={listKey + index} data-default-amount={amount} name={recepie.name + index + index} onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(amount * proportion, ingredient.quantity.unit)}/>
-          ))
-        ) : (
-          ingredient.quantity.amount && (
-            <input className={'app__input'} data-default-amount={ingredient.quantity.amount} name={recepie.name + index} onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(ingredient.quantity.amount * proportion, ingredient.quantity.unit)}/>
-          )
-        )}
-        <span className='app__ingredient-amount'>{UNIT_TO_RUSSIAN[ingredient.quantity.unit]}</span>
+        <span className='app__ingredient-amount'>
+          {ingredient.quantity.amount instanceof Array ? (
+            ingredient.quantity.amount.map((amount, index) => (
+              <input className={'app__input'} key={listKey + index} data-default-amount={amount} name={recepie.name + index + index} onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(amount * proportion, ingredient.quantity.unit)}/>
+            ))
+          ) : (
+            ingredient.quantity.amount && (
+              <input className={'app__input'} data-default-amount={ingredient.quantity.amount} name={recepie.name + index} onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(ingredient.quantity.amount * proportion, ingredient.quantity.unit)}/>
+            )
+          )}
+          {UNIT_TO_RUSSIAN[ingredient.quantity.unit]}
+        </span>
         <span className='app__ingredient-name'>{ingredient.name}</span>
       </label>
       </li>)

@@ -38,28 +38,58 @@ input[type='number']::-webkit-outer-spin-button {
 }
 
 .app__input {
-  padding: 4px 0;
+  padding: 0;
   margin-right: 4px;
   field-sizing: content;
   border: none;
 }
 
 .app__ingredient-list {
-  min-width: 300px;
+  width: 500px;
+  max-width: 100%;
   text-align: left;
 }
 
 .app__ingredient-item {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+
+  &::before {
+    opacity: 0.4;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 .app__ingredient-label {
   display: flex;
+  align-items: flex-end;
+  gap: 8px;
 }
 
 .app__ingredient-name {
-  margin-left: auto;
-  text-transform: lowercase;
+  max-width: 70%;
+  align-self: baseline;
+  text-align: right;
+
+  &::first-letter {
+    text-transform: lowercase;
+  }
+}
+
+.app__ingredient-amount {
+  position: relative;
+  flex-grow: 1;
+  flex-shrink: 0;
+  overflow: hidden;
+
+  &::after {
+    content: '. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .';
+    position: absolute; /* thanks https://markentier.tech/posts/2021/03/responsive-toc-leader-lines-with-css/ */
+    padding-left: 8px;
+    text-align: right;
+    opacity: 0.4;
+  } 
 }
 
 .app--editing {
