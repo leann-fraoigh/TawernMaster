@@ -1,23 +1,27 @@
 import { useState } from 'react'
 import './App.css'
+import { cookies } from './mock/recipe.js'
 type Unit = 'gram' | 'piece' | 'milliliter' | 'tablespoon' | 'tablespoon_flat' | 'teaspoon' | 'teaspoon_flat';
 
 type timeUnit = 'мин' | 'час';
 
+type Ingredient = {
+  name: string;
+  quantity: {
+    amount?: number | number[];
+    unit: Unit;
+  };
+}
+
 type Recipe = {
+  id: number;
   name: string;
   amount: {
     pieces?: number;
     portions?: number;
     form_diameter_cm?: number;
   };
-  ingredients: {
-    name: string;
-    quantity: {
-      amount?: number | number[];
-      unit: Unit;
-    };
-  }[],
+  ingredients: Ingredient[],
   'ovenSettings'?: {
     temperature: number;
     cooking_time: {
@@ -29,86 +33,7 @@ type Recipe = {
 
 
 function App() {
-  const oatmealCookies: Recipe = {
-    name: 'Овсяночка',
-    amount: {
-      pieces: 25,
-    },
-    ingredients: [
-      {
-        name: 'Сливочное масло',
-        quantity: {
-          amount: 85,
-          unit: 'gram',
-        },
-      },
-      {
-        name: 'Сахар',
-        quantity: {
-          amount: 125,
-          unit: 'gram',
-        },
-      },
-      {
-        name: 'Овсяная мука',
-        quantity: {
-          amount: 75,
-          unit: 'gram',
-        },
-      },
-      {
-        name: 'Пшеничная мука',
-        quantity: {
-          amount: 175,
-          unit: 'gram',
-        },
-      },
-      {
-        name: 'Ванильный сахар',
-        quantity: {
-          amount: 10,
-          unit: 'gram',
-        },
-      },
-      {
-        name: 'Корица',
-        quantity: {
-          amount: 0.5,
-          unit: 'teaspoon_flat',
-        },
-      },
-      {
-        name: 'Сода',
-        quantity: {
-          amount: 0.3,
-          unit: 'teaspoon_flat',
-        },
-      },
-      {
-        name: 'Соль',
-        quantity: {
-          amount: 0.3,
-          unit: 'teaspoon_flat',
-        },
-      },
-      {
-        name: 'Вода',
-        quantity: {
-          amount:[50, 75],
-          unit: 'milliliter',
-        },
-      },
-      
-    ],
-    ovenSettings: {
-      temperature: 180,
-      cooking_time: {
-        amount: [10, 15],
-        unit: 'мин',
-      },
-    },
-  }
-
+  const oatmealCookies: Recipe = cookies;
   const UNIT_TO_RUSSIAN: Record<Unit, string> = {
   'gram': 'г',
   'piece': 'шт',
@@ -129,7 +54,7 @@ function App() {
     'teaspoon_flat': 1,
   }
 
-  const recepie = oatmealCookies
+  const recipe = oatmealCookies
   const [proportion, setProportion] = useState<number>(1)
   const [isEditing, setIsEditing] = useState<boolean>(false)
 
@@ -145,6 +70,10 @@ function App() {
     setProportion(1);
   }
 
+  const handleSaveChangesButttonClick = () => {
+    setIsEditing(false);
+  }
+
   const handleEditCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setIsEditing(event.target.checked);
   }
@@ -155,32 +84,38 @@ function App() {
     return value;
   }
 
-  const listIngredients = recepie.ingredients.map((ingredient, index) => {
+  const listIngredients = recipe.ingredients.map((ingredient, index) => {
     const listKey = ingredient.name + index;
-    return (<li key={listKey} className={'app__ingredient-item'}>
-      <label className='app__ingredient-label'>
-        <span className='app__ingredient-amount'>
+    return (<li key={listKey} className={'recipe__ingredient-item'}>
+      <label className='recipe__ingredient-label'>
+        <span className='recipe__ingredient-amount'>
+          { }
           {ingredient.quantity.amount instanceof Array ? (
-            ingredient.quantity.amount.map((amount, index) => (
-              <input className={'app__input'} key={listKey + index} data-default-amount={amount} name={recepie.name + index + index} onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(amount * proportion, ingredient.quantity.unit)}/>
-            ))
+            ingredient.quantity.amount.map((amount, index, arr) => {
+              return ingredient.quantity.amount && 
+              <span key={listKey + index}>
+                <input className={'recipe__input'} data-default-amount={amount} name={recipe.id + ingredient.name + index} onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(amount * proportion, ingredient.quantity.unit)}/>
+                {index < arr.length - 1 && ' – '}
+                
+              </span>
+              })
           ) : (
             ingredient.quantity.amount && (
-              <input className={'app__input'} data-default-amount={ingredient.quantity.amount} name={recepie.name + index} onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(ingredient.quantity.amount * proportion, ingredient.quantity.unit)}/>
+              <input className={'recipe__input'} data-default-amount={ingredient.quantity.amount} name={recipe.id + ingredient.name} onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(ingredient.quantity.amount * proportion, ingredient.quantity.unit)}/>
             )
           )}
           {UNIT_TO_RUSSIAN[ingredient.quantity.unit]}
         </span>
-        <span className='app__ingredient-name'>{ingredient.name}</span>
+        <span className='recipe__ingredient-name'>{ingredient.name}</span>
       </label>
       </li>)
   })
 
   const pieces = () => {
-    if (recepie.amount.pieces) {
+    if (recipe.amount.pieces) {
       return (
-        <label>
-          <input className={'app__input'} data-default-amount={recepie.amount.pieces} name='pieces' onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(recepie.amount.pieces * proportion, 'piece')}/>
+        <label className='recipe__total-amount'>
+          <input className={'recipe__input'} data-default-amount={recipe.amount.pieces} name='pieces' onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(recipe.amount.pieces * proportion, 'piece')}/>
           {UNIT_TO_RUSSIAN['piece']}
         </label>
       )
@@ -188,24 +123,29 @@ function App() {
   }
 
   return (
-    <>
-      <h1>{recepie.name}</h1>
-      <form action="#" className={isEditing ? 'app app--editing' : 'app'}>
-        <button type='button' onClick={handleResetButttonClick}>reset</button>
-        <br/>
-        <br/>
-        <label>
-          <input name='edit' type='checkbox' onChange={handleEditCheckboxChange}/>
-          Edit
-        </label>
-        <br/>
-        <br/>
-        {pieces() ?? null}
-        <ul className='app__ingredient-list'>
+    <div className="cookbook">
+      <h1 className='recipe__name'>{recipe.name}</h1>
+      <form action="#" className={isEditing ? 'recipe__form recipe__form--editing' : 'recipe__form'}>
+        <div className='recipe__form-header'>
+          <button className='recipe__reset-button' type='button' onClick={handleResetButttonClick}>reset</button>
+          {/* <label>
+            <input name='old-edit' type='checkbox' onChange={handleEditCheckboxChange} checked={isEditing} />
+            Edit
+          </label> */}
+          <div className='recipe__edit-section'>
+            <label>
+              Edit
+              <input name='edit' type="checkbox" onChange={handleEditCheckboxChange} checked={isEditing} switch=""/>
+            </label>
+            {isEditing && <button className='recipe__save-button' type='button' onClick={handleSaveChangesButttonClick}>Save Changes</button>}
+          </div>
+          {pieces() ?? null}
+        </div>
+        <ul className='recipe__ingredient-list'>
           {listIngredients}
         </ul>
       </form>
-    </>
+    </div>
   )
 }
 
