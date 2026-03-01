@@ -1,8 +1,9 @@
 export const cookies = {
     id: 1,
     name: 'Овсяночка',
-    amount: {
-      pieces: 25,
+    serves: {
+      unit: 'piece',
+      amount: 25,
     },
     ingredients: [
       {
@@ -69,6 +70,10 @@ export const cookies = {
         },
       },
       
+    ],
+    notes: [
+      'Печенье получается мягким, если не передержать его в духовке.',
+      'Если тесто получилось слишком крутым, можно добавить немного воды.',
     ],
     ovenSettings: {
       temperature: 180,

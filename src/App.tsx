@@ -1,36 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import { cookies } from './mock/recipe.js'
-type Unit = 'gram' | 'piece' | 'milliliter' | 'tablespoon' | 'tablespoon_flat' | 'teaspoon' | 'teaspoon_flat';
-
-type timeUnit = 'мин' | 'час';
-
-type Ingredient = {
-  name: string;
-  quantity: {
-    amount?: number | number[];
-    unit: Unit;
-  };
-}
-
-type Recipe = {
-  id: number;
-  name: string;
-  amount: {
-    pieces?: number;
-    portions?: number;
-    form_diameter_cm?: number;
-  };
-  ingredients: Ingredient[],
-  'ovenSettings'?: {
-    temperature: number;
-    cooking_time: {
-      amount?: number | number[];
-      unit: timeUnit;
-    };
-  }
-};
-
+import type { Recipe, ServingUnit, Unit } from './type';
 
 function App() {
   const oatmealCookies: Recipe = cookies;
@@ -39,12 +10,17 @@ function App() {
   'piece': 'шт',
   'milliliter': 'мл',
   'tablespoon': 'ст. л.',
-  'tablespoon_flat': 'ст. л. (б. г.)', // б. г. = без горки
+  'tablespoon_flat': 'ст. л. (б. г.)', // бs. г. = без горки
   'teaspoon': 'ч. л.',
   'teaspoon_flat': 'ч. л. (б. г.)', // б. г. = без горки
 };
 
-  const UNIT_TO_DECIMAL: Record<Unit, 1 | 0> = {
+const SERVING_UNIT_TO_RUSSIAN: Record<ServingUnit, string> = {
+  'piece': 'шт',
+  'portion': 'порций',
+}
+
+  const UNIT_TO_DECIMAL: Record<Unit | ServingUnit, 1 | 0> = {
     'gram': 0,
     'piece': 1,
     'milliliter': 0,
@@ -52,6 +28,7 @@ function App() {
     'tablespoon_flat': 1,
     'teaspoon': 1,
     'teaspoon_flat': 1,
+    'portion': 1,
   }
 
   const recipe = oatmealCookies
@@ -111,16 +88,27 @@ function App() {
       </li>)
   })
 
-  const pieces = () => {
-    if (recipe.amount.pieces) {
+  const serves = () => {
+    if (recipe.serves) {
       return (
         <label className='recipe__total-amount'>
-          <input className={'recipe__input'} data-default-amount={recipe.amount.pieces} name='pieces' onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(recipe.amount.pieces * proportion, 'piece')}/>
-          {UNIT_TO_RUSSIAN['piece']}
+          <input className={'recipe__input'} data-default-amount={recipe.serves.amount} name='serves' onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(recipe.serves.amount * proportion, 'piece')}/>
+          {SERVING_UNIT_TO_RUSSIAN[recipe.serves.unit]}
         </label>
       )
     }
   }
+
+  const notes = recipe.notes ? (
+    <div className='recipe__notes'>
+      <h2 className='recipe__notes-title'>Notes</h2>
+      <ul className='recipe__notes-list' role='list'>
+        {recipe.notes.map((note, index) => (
+          <li key={index} className='recipe__notes-item'>{note}</li>
+        ))}
+      </ul>
+    </div>
+  ) : null;
 
   return (
     <div className="cookbook">
@@ -139,12 +127,13 @@ function App() {
             </label>
             {isEditing && <button className='recipe__save-button' type='button' onClick={handleSaveChangesButttonClick}>Save Changes</button>}
           </div>
-          {pieces() ?? null}
+          {serves() ?? null}
         </div>
-        <ul className='recipe__ingredient-list'>
+        <ul className='recipe__ingredient-list' role='list'>
           {listIngredients}
         </ul>
       </form>
+      {notes}
     </div>
   )
 }
