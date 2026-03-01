@@ -89,3 +89,34 @@
     }
   }
 }
+
+
+.recipe__notes-list li {
+  position: relative;
+  
+  &:not(:last-child) {
+    margin-bottom: 12px;
+  }
+
+  &::before {
+    position:absolute;
+    inset-block-start: 0;
+    inset-inline-start: -1.25em;
+    inline-size: 1em;
+    text-box: trim-start cap alphabetic;
+    text-align:end;
+    font-size:2lh;
+    line-height:1;
+    font-weight:bold;
+    color: hsl(0, 0%, 64%);
+    content: counter(list-item, --fleurons);
+  }
+}
+
+/* https://piccalil.li/blog/an-in-depth-guide-to-customising-lists-with-css/ */
+@counter-style --fleurons {
+  system: cyclic;
+  symbols: ❦ ✾ ✤ ❈ ✺ ❥ 𐫱;
+  suffix: "";
+  speak-as: bullets;
+}
