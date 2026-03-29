@@ -1,7 +1,7 @@
 export const cookies = {
     id: 1,
     name: 'Овсяночка',
-    serves: {
+    servings: {
       unit: 'piece',
       amount: 25,
     },

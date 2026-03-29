@@ -88,12 +88,12 @@ const SERVING_UNIT_TO_RUSSIAN: Record<ServingUnit, string> = {
       </li>)
   })
 
-  const serves = () => {
-    if (recipe.serves) {
+  const servings = () => {
+    if (recipe.servings) {
       return (
         <label className='recipe__total-amount'>
-          <input className={'recipe__input'} data-default-amount={recipe.serves.amount} name='serves' onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(recipe.serves.amount * proportion, 'piece')}/>
-          {SERVING_UNIT_TO_RUSSIAN[recipe.serves.unit]}
+          <input className={'recipe__input'} data-default-amount={recipe.servings.amount} name='servings' onChange={handleInputChange} type="number" min='0' step='any' value={calulateValueWithUnit(recipe.servings.amount * proportion, 'piece')}/>
+          {SERVING_UNIT_TO_RUSSIAN[recipe.servings.unit]}
         </label>
       )
     }
@@ -127,7 +127,7 @@ const SERVING_UNIT_TO_RUSSIAN: Record<ServingUnit, string> = {
             </label>
             {isEditing && <button className='recipe__save-button' type='button' onClick={handleSaveChangesButttonClick}>Save Changes</button>}
           </div>
-          {serves() ?? null}
+          {servings() ?? null}
         </div>
         <ul className='recipe__ingredient-list' role='list'>
           {listIngredients}

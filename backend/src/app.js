@@ -1,11 +1,17 @@
 import express from 'express'; // TODO what with imports in Node?
-import data from '../recipes.json' with { type: 'json' }; 
+import { getRecipes, getRecipesById } from './db.js';
 
 const app = express()
 const port = 3000
 
-app.get('/recipes', (req, res) => {
+app.get('/recipes', async (req, res) => {
+  const data = await getRecipes()
+  res.send(data)
+})
 
+app.get('/recipes/:id', async (req, res) => {
+  const id = req.params.id
+  const data = await getRecipesById(id)
   res.send(data)
 })
 

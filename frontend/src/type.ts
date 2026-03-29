@@ -25,12 +25,12 @@ type Ingredient = {
 type OvenSettings = {
     temperature: number;
     cooking_time: {
-        amount?: number | number[]; // TODO is optional?
-        unit: timeUnit;
+        amount?: number | number[];
+        unit?: timeUnit;
   };
 }
 
-type Serves = {
+type Servings = {
     unit: ServingUnit;
     amount: number;
 }
@@ -41,7 +41,7 @@ export type Recipe = {
   description?: string;
   notes?: string[];
   steps: string[];
-  serves?: Serves;
+  servings?: Servings;
   ingredients: Ingredient[],
   ovenSettings?: OvenSettings;
   source?: string;

@@ -1,5 +1,5 @@
 [{
-    "id": 1,
+    "id": 0,
     "name": "Овсяночка!",
     "serves": {
       "unit": "piece",
@@ -7,6 +7,7 @@
     },
     "ingredients": [
       {
+        "id": 0,
         "name": "Сливочное масло",
         "quantity": {
           "amount": 85,
@@ -14,6 +15,7 @@
         }
       },
       {
+        "id": 1,
         "name": "Сахар",
         "quantity": {
           "amount": 125,
@@ -21,6 +23,7 @@
         }
       },
       {
+        "id": 2,
         "name": "Овсяная мука",
         "quantity": {
           "amount": 75,
@@ -28,6 +31,7 @@
         }
       },
       {
+        "id": 3,
         "name": "Пшеничная мука",
         "quantity": {
           "amount": 175,
@@ -35,6 +39,7 @@
         }
       },
       {
+        "id": 4,
         "name": "Ванильный сахар",
         "quantity": {
           "amount": 10,
@@ -42,6 +47,7 @@
         }
       },
       {
+        "id": 5,
         "name": "Корица",
         "quantity": {
           "amount": 0.5,
@@ -49,6 +55,7 @@
         }
       },
       {
+        "id": 6,
         "name": "Сода",
         "quantity": {
           "amount": 0.3,
@@ -56,6 +63,7 @@
         }
       },
       {
+        "id": 7,
         "name": "Соль",
         "quantity": {
           "amount": 0.3,
@@ -63,6 +71,7 @@
         }
       },
       {
+        "id": 8,
         "name": "Вода",
         "quantity": {
           "amount":[50, 75],
@@ -83,3 +92,15 @@
       }
     }
 }]
+
+insert into ingredients (id, recipe_id, name, amount, unit) values (0, 0, 'Сливочное масло', 85, 'gram');
+insert into ingredients (id, recipe_id, name, amount, unit) values (1, 0, 'Сахар', 125, 'gram');
+insert into ingredients (id, recipe_id, name, amount, unit) values (2, 0, 'Овсяная мука', 75, 'gram');
+insert into ingredients (id, recipe_id, name, amount, unit) values (3, 0, 'Пшеничная мука', 175, 'gram');
+insert into ingredients (id, recipe_id, name, amount, unit) values (4, 0, 'Ванильный сахар', 10, 'gram');
+insert into ingredients (id, recipe_id, name, amount, unit) values (5, 0, 'Корица', 0.5, 'teaspoon_flat');
+insert into ingredients (id, recipe_id, name, amount, unit) values (6, 0, 'Сода', 0.3, 'teaspoon_flat');
+insert into ingredients (id, recipe_id, name, amount, unit) values (7, 0, 'Соль', 0.3, 'teaspoon_flat');
+insert into ingredients (id, recipe_id, name, amount, amount_max, unit) values (8, 0, 'Вода', 50, 75, 'milliliter');
+
+insert into oven_settings (id, recipe_id, temperature, time, time_max, time_unit) values (0, 0, 180, 10, 15, 'мин');
